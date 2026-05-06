@@ -24,6 +24,7 @@ import com.idormy.sms.forwarder.R
 import com.idormy.sms.forwarder.activity.MainActivity
 import com.idormy.sms.forwarder.core.Core
 import com.idormy.sms.forwarder.entity.action.AlarmSetting
+import com.idormy.sms.forwarder.service.AccessibilityMonitorService
 import com.idormy.sms.forwarder.utils.ACTION_START
 import com.idormy.sms.forwarder.utils.ACTION_STOP
 import com.idormy.sms.forwarder.utils.ACTION_STOP_ALARM
@@ -271,6 +272,13 @@ class ForegroundService : Service() {
             //开关通知监听服务
             if (SettingUtils.enableAppNotify && CommonUtils.isNotificationListenerServiceEnabled(this)) {
                 CommonUtils.toggleNotificationListenerService(this)
+            }
+
+            //开关无障碍监控服务（捕获发出的消息）
+            if (SettingUtils.enableAccessibilityMonitor) {
+                if (!AccessibilityMonitorService.isEnabled(this)) {
+                    AccessibilityMonitorService.toggleService(this)
+                }
             }
 
             //启动定时任务
